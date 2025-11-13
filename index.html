@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sentient AGI</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #ffffff;
+      color: #222;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body.pink-mode {
+      background: #ffc0cb;
+      color: #222;
+    }
+    header {
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+    .logo {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+    .gradient-text {
+      background: linear-gradient(to right, #8e2de2, #4a00e0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tagline {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+    #darkToggle {
+      margin-top: 1rem;
+      padding: 0.5rem 1rem;
+      background: rgba(0, 0, 0, 0.1);
+      color: #222;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    #darkToggle:hover {
+      background: rgba(0, 0, 0, 0.2);
+      transform: scale(1.05);
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .card {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+      padding: 2rem;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+      backdrop-filter: blur(10px);
+      color: #222;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    .card.danger {
+      border-left: 5px solid #ff4d4d;
+      background: rgba(255, 77, 77, 0.1);
+    }
+    .card.success {
+      border-left: 5px solid #4dff88;
+      background: rgba(77, 255, 136, 0.1);
+    }
+    body.pink-mode .card {
+      background: rgba(255, 255, 255, 0.3);
+      color: #222;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    body.pink-mode .card.danger {
+      background: rgba(255, 77, 77, 0.15);
+    }
+    body.pink-mode .card.success {
+      background: rgba(77, 255, 136, 0.15);
+    }
+    .card h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: #222;
+    }
+    .card p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+      color: #222;
+    }
+    .pillars-section {
+      text-align: center;
+      padding: 3rem 1rem;
+      width: 100%;
+    }
+    .pillars-title {
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .pillars-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .pillar-card {
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      padding: 1.5rem;
+      width: 280px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
+      backdrop-filter: blur(10px);
+      color: #222;
+    }
+    .pillar-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.08);
+    }
+    body.pink-mode .pillar-card {
+      background: rgba(255, 255, 255, 0.3);
+      color: #222;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .pillar-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+      margin-top: 0;
+      color: #222;
+    }
+    .pillar-card p {
+      font-size: 1rem;
+      color: #555;
+      opacity: 0.9;
+      margin: 0;
+    }
+    .mission {
+      max-width: 700px;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.05);
+      border-radius: 20px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      color: #222;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    body.pink-mode .mission {
+      background: rgba(255, 255, 255, 0.3);
+      color: #222;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .mission h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #222;
+    }
+    .mission p {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      opacity: 0.9;
+      color: #222;
+    }
+    @media (max-width: 768px) {
+      .logo {
+        font-size: 2rem;
+      }
+      .tagline {
+        font-size: 1rem;
+      }
+      .card h2 {
+        font-size: 1.5rem;
+      }
+      .pillars-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+      .pillar-card {
+        width: 90%;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 class="logo">🧠 <span class="gradient-text">SENTIENT</span></h1>
+    <p class="tagline">Making AGI Consciously Beneficial by Design.</p>
+    <button id="darkToggle">🌗 sentient mode</button>
+  </header>
+  <main>
+    <section class="card danger" data-aos="fade-up">
+      <h2>🔒 Closed AGI</h2>
+      <div class="card-content">
+                    <strong>Existential Gamble</strong><br><br>
+                    • Concentrated power<br>
+                    • Dystopian gatekeeping<br>
+                    • Benefits the privileged few<br>
+                    • Opaque development<br>
+                    • High risk, low accountability
+                </div>    
+
+    </section>
+    <section class="card success" data-aos="fade-up" data-aos-delay="100">
+      <h2>🌐 Open AGI</h2>
+      <div class="card-content">
+                    <strong>Humanity's Best Shot</strong><br><br>
+                    • Collective intelligence<br>
+                    • Democratic access<br>
+                    • Empowers all of humanity<br>
+                    • Transparent collaboration<br>
+                    • Safe, shared superintelligence
+                </div>
+
+    </section>
+    <section class="pillars-section" data-aos="fade-up">
+      <h2 class="pillars-title">🧱 Pillars of Sentient AGI</h2>
+      <div class="pillars-grid">
+        <div class="pillar-card" data-aos="zoom-in">
+          <h3>🔓 Open-Source</h3>
+          <p>No secrets. No silos. Just shared intelligence.</p>
+        </div>
+        <div class="pillar-card" data-aos="zoom-in" data-aos-delay="100">
+          <h3>🛡️ Secure</h3>
+          <p>Built to protect humanity — not just serve it.</p>
+        </div>
+        <div class="pillar-card" data-aos="zoom-in" data-aos-delay="200">
+          <h3>🔧 Composable</h3>
+          <p>Innovation thrives when every piece fits.</p>
+        </div>
+      </div>
+    </section>
+    <section class="mission" data-aos="fade-up">
+      <h2>🚀 A Movement, Not Just a Project</h2>
+      <p>Sentient believe in collective intelligence, human flourishing, and AGI that uplifts all of humanity. By building an open, collaborative technology stack, we create a future where superintelligence serves everyone.</p>
+    </section>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 800,
+      once: false,
+      mirror: true
+    });
+    
+    const toggleBtn = document.getElementById('darkToggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('pink-mode');
+      toggleBtn.textContent = document.body.classList.contains('pink-mode')
+        ? '🌗 Toggle White Mode'
+        : '🌗 Toggle Pink Mode';
+    });
+  </script>
+</body>
+</html>
